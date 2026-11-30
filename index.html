@@ -958,7 +958,7 @@ function renderMetrics() {
   const tP=pendientes.reduce((a,p)=>a+(p.monto||0),0);
   const tMeta=metaActiva?donaciones.filter(d=>d.meta_id===metaActiva.id).reduce((a,d)=>a+(d.monto||0),0):null;
   const metaCard = tMeta!==null
-    ? `<div class="metric" style="cursor:pointer;" onclick="switchPage('donaciones')"><div class="ml">Meta ${metaActiva.anio}</div><div class="mv">${fmt(tMeta)}</div><div class="ms">de ${fmt(metaActiva.meta)}</div></div>`
+    ? `<div class="metric" style="cursor:pointer;" onclick="switchPage('donaciones')"><div class="ml">Donado ${metaActiva.anio}</div><div class="mv">${fmt(tMeta)}</div><div class="ms">de ${fmt(metaActiva.meta)}</div></div>`
     : '';
   document.getElementById('metrics').innerHTML=`
     ${metaCard}
