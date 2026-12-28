@@ -128,6 +128,13 @@ td { padding: 10px 12px; border-bottom: 1px solid var(--bt); vertical-align: mid
 tr:last-child td { border-bottom: none; }
 tr.editing td { background: var(--blue-l); }
 tr:not(.editing):hover td { background: var(--bg2); }
+/* Acciones siempre visibles aunque la tabla sea más ancha que la pantalla */
+@media (min-width: 769px) {
+  .tbl-acts th:last-child, .tbl-acts td:last-child { position: sticky; right: 0; z-index: 1; }
+  .tbl-acts td:last-child { background: var(--bg1); }
+  .tbl-acts tr:not(.editing):hover td:last-child { background: var(--bg2); }
+  .tbl-acts tr.editing td:last-child { background: var(--blue-l); }
+}
 tr.overdue td { background: rgba(239,68,68,0.05); }
 
 /* ── TYPE BADGES ── */
@@ -467,7 +474,7 @@ tr.overdue td { background: rgba(239,68,68,0.05); }
       </div>
       <div class="card" style="padding:0;">
         <div class="tbl-wrap">
-          <table><thead><tr><th>Fecha</th><th>Meta</th><th>Categoría</th><th>Institución</th><th>Recibido por</th><th>País</th><th style="text-align:right;">Monto</th><th>Notas</th><th style="width:150px;"></th></tr></thead><tbody id="don-body"></tbody></table>
+          <table class="tbl-acts"><thead><tr><th>Fecha</th><th>Meta</th><th>Categoría</th><th>Institución</th><th>Recibido por</th><th>País</th><th style="text-align:right;">Monto</th><th>Notas</th><th style="width:150px;"></th></tr></thead><tbody id="don-body"></tbody></table>
         </div>
         <p id="don-empty" class="empty" style="display:none;">No hay donaciones.</p>
       </div>
@@ -1046,7 +1053,7 @@ function renderDonaciones() {
       <td>${d.recv?esc(d.recv):`<span style="color:var(--t3);">—</span>`}</td>
       <td style="color:var(--t2);">${esc(d.pais)||'—'}</td>
       <td style="text-align:right;" class="amount">${fmt(d.monto)}</td>
-      <td style="color:var(--t2);font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d.notas||'')}</td>
+      <td style="color:var(--t2);font-size:12px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(d.notas||'')}">${esc(d.notas||'')}</td>
       <td><div style="display:flex;gap:4px;">${ib('wa',`waDon('${d.id}')`,'wa','Enviar confirmación por WhatsApp')}${ib('edit',`startDon('${d.id}')`,'edit')}${ib('repeat',`repeatDon('${d.id}')`,'repeat')}${ib('del',`delDon('${d.id}')`,'del')}</div></td>
     </tr>`;
   }).join('');
