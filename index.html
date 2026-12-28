@@ -152,6 +152,8 @@ tr.overdue td { background: rgba(239,68,68,0.05); }
 .ib.save:hover,.ib.ok:hover { background: #f0fdf4; }
 .ib.del { border-color: #fca5a5; }
 .ib.del:hover { background: #fee2e2; }
+.ib.wa { border-color: #86efac; }
+.ib.wa:hover { background: #dcfce7; }
 .ib svg { display: block; }
 .ii { font-size: 12px; padding: 6px 8px; border-radius: var(--rm); border: 1px solid var(--bt); background: var(--bg1); color: var(--t1); width: 100%; }
 .is { font-size: 12px; padding: 6px 8px; border-radius: var(--rm); border: 1px solid var(--bt); background: var(--bg1); color: var(--t1); width: 100%; }
@@ -465,7 +467,7 @@ tr.overdue td { background: rgba(239,68,68,0.05); }
       </div>
       <div class="card" style="padding:0;">
         <div class="tbl-wrap">
-          <table><thead><tr><th>Fecha</th><th>Meta</th><th>Categoría</th><th>Institución</th><th>Recibido por</th><th>País</th><th style="text-align:right;">Monto</th><th>Notas</th><th style="width:68px;"></th></tr></thead><tbody id="don-body"></tbody></table>
+          <table><thead><tr><th>Fecha</th><th>Meta</th><th>Categoría</th><th>Institución</th><th>Recibido por</th><th>País</th><th style="text-align:right;">Monto</th><th>Notas</th><th style="width:150px;"></th></tr></thead><tbody id="don-body"></tbody></table>
         </div>
         <p id="don-empty" class="empty" style="display:none;">No hay donaciones.</p>
       </div>
@@ -608,7 +610,7 @@ tr.overdue td { background: rgba(239,68,68,0.05); }
         <div id="metas-err" class="err-msg"></div>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>Año</th><th style="text-align:right;">Meta (USD)</th><th style="text-align:right;">Donado</th><th>Cumplimiento</th><th>Estado</th><th style="width:110px;"></th></tr></thead>
+            <thead><tr><th>Año</th><th style="text-align:right;">Meta (USD)</th><th style="text-align:right;">Donado</th><th>Cumplimiento</th><th>Estado</th><th style="width:150px;"></th></tr></thead>
             <tbody id="metas-body"></tbody>
           </table>
           <p id="metas-empty" class="empty" style="display:none;padding:1.5rem 0;font-size:13px;">No hay metas configuradas.</p>
@@ -835,14 +837,15 @@ const SVG = {
   del:     c=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
   cancel:  c=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
   confirm: c=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
-  repeat:  c=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`
+  repeat:  c=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+  wa:      c=>`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>`
 };
-const IC = {edit:'#888780',save:'#0F6E56',del:'#A32D2D',cancel:'#888780',confirm:'#0F6E56',repeat:'#5a5f7a'};
-const ib = (cls,fn,ico) => `<button class="ib ${cls}" onclick="${fn}">${SVG[ico](IC[ico])}</button>`;
+const IC = {edit:'#888780',save:'#0F6E56',del:'#A32D2D',cancel:'#888780',confirm:'#0F6E56',repeat:'#5a5f7a',wa:'#128C7E'};
+const ib = (cls,fn,ico,title='') => `<button class="ib ${cls}"${title?` title="${title}" aria-label="${title}"`:''} onclick="${fn}">${SVG[ico](IC[ico])}</button>`;
 
 // ── State ──
 let donaciones=[], pendientes=[], tipos=[], paises=[], metas=[], metaActiva=null;
-let editDon=null, editPend=null, editTipo=null, editPais=null;
+let editDon=null, editPend=null, editTipo=null, editPais=null, editMeta=null;
 const COLORS = ['#3266ad','#7F77DD','#1D9E75','#D85A30','#D4537E','#639922','#BA7517','#E24B4A'];
 
 // ── Helpers ──
@@ -1044,7 +1047,7 @@ function renderDonaciones() {
       <td style="color:var(--t2);">${esc(d.pais)||'—'}</td>
       <td style="text-align:right;" class="amount">${fmt(d.monto)}</td>
       <td style="color:var(--t2);font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d.notas||'')}</td>
-      <td><div style="display:flex;gap:4px;">${ib('edit',`startDon('${d.id}')`,'edit')}${ib('repeat',`repeatDon('${d.id}')`,'repeat')}${ib('del',`delDon('${d.id}')`,'del')}</div></td>
+      <td><div style="display:flex;gap:4px;">${ib('wa',`waDon('${d.id}')`,'wa','Enviar confirmación por WhatsApp')}${ib('edit',`startDon('${d.id}')`,'edit')}${ib('repeat',`repeatDon('${d.id}')`,'repeat')}${ib('del',`delDon('${d.id}')`,'del')}</div></td>
     </tr>`;
   }).join('');
 }
@@ -1118,6 +1121,24 @@ async function confirmRepeat(){
     showOk('ok-don',`✓ ${d.recv||d.inst||'Donación'} agregada a pendientes.`);
     closeRepeatDialog();
   } catch(e){ alert('Error: '+e.message); }
+}
+// ── Confirmación por WhatsApp ──
+// Abre WhatsApp con el mensaje listo; el usuario elige el contacto y lo envía.
+function waMensaje(d){
+  const fecha = d.fecha ? d.fecha.split('-').reverse().join('/') : '';
+  const lineas = [
+    `Hola${d.recv?' '+d.recv:''}, te confirmo la siguiente donación:`,
+    '',
+    `*Monto:* $${Number(d.monto||0).toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(Number(d.monto))?0:2,maximumFractionDigits:2})} USD`
+  ];
+  if(d.inst) lineas.push(`*Institución:* ${d.inst}`);
+  if(fecha)  lineas.push(`*Fecha:* ${fecha}`);
+  return lineas.join('\n');
+}
+function waDon(id){
+  const d=donaciones.find(x=>x.id===id);
+  if(!d)return;
+  window.open('https://wa.me/?text='+encodeURIComponent(waMensaje(d)),'_blank','noopener');
 }
 function startDon(id){editDon=id;renderDonaciones();}
 function cancelDon(){editDon=null;renderDonaciones();}
@@ -1267,12 +1288,14 @@ async function loadMetas() {
   } catch(e){ metas=[]; metaActiva=null; }
 }
 
-async function renderMetas() {
+async function renderMetas(reload=true) {
   const body = document.getElementById('metas-body');
   const empty = document.getElementById('metas-empty');
   if(!body) return;
-  body.innerHTML = '<tr><td colspan="6"><div class="loading"><div class="spinner"></div> Cargando...</div></td></tr>';
-  await loadMetas();
+  if(reload){
+    body.innerHTML = '<tr><td colspan="6"><div class="loading"><div class="spinner"></div> Cargando...</div></td></tr>';
+    await loadMetas();
+  }
   if(!metas.length){ body.innerHTML=''; empty.style.display='block'; return; }
   empty.style.display='none';
   body.innerHTML = metas.map(m => {
@@ -1280,9 +1303,12 @@ async function renderMetas() {
     const pct = m.meta > 0 ? Math.round(donado / m.meta * 100) : 0;
     const barColor = pct>=100?'#16a34a':pct>=70?'#f59e0b':'#3266ad';
     const pctColor = pct>=100?'#15803d':pct>=70?'#92400e':'var(--t2)';
-    return `<tr>
+    const editing = editMeta===m.id;
+    return `<tr${editing?' class="editing"':''}>
     <td style="font-weight:600;">${m.anio}</td>
-    <td style="text-align:right;" class="amount">${fmt(m.meta)}</td>
+    <td style="text-align:right;" class="amount">${editing
+      ? `<input class="ii" type="number" id="em-monto" value="${esc(m.meta)}" min="1" step="any" style="text-align:right;min-width:110px;font-size:16px;" onkeydown="if(event.key==='Enter')saveMeta('${m.id}');if(event.key==='Escape')cancelMeta();">`
+      : fmt(m.meta)}</td>
     <td style="text-align:right;" class="amount">${fmt(donado)}</td>
     <td style="min-width:140px;">
       <div style="display:flex;align-items:center;gap:8px;">
@@ -1295,9 +1321,11 @@ async function renderMetas() {
     <td>${m.activa
       ? '<span class="badge" style="background:#dcfce7;color:#15803d;border:1px solid #86efac;">Activa</span>'
       : '<span class="badge" style="background:var(--bg2);color:var(--t3);border:1px solid var(--bt);">Inactiva</span>'}</td>
-    <td><div style="display:flex;gap:5px;">
+    <td><div style="display:flex;gap:5px;align-items:center;justify-content:flex-end;">
+      ${editing ? ib('save',`saveMeta('${m.id}')`,'save','Guardar')+ib('cancel','cancelMeta()','cancel','Cancelar') : `
       ${!m.activa ? `<button class="confirm-btn" onclick="activarMeta('${m.id}')" style="font-size:11px;padding:4px 9px;">Activar</button>` : '<span style="font-size:11px;color:var(--t3);">Activa</span>'}
-      ${ib('del',`delMeta('${m.id}')`,'del')}
+      ${ib('edit',`startMeta('${m.id}')`,'edit','Cambiar meta')}
+      ${ib('del',`delMeta('${m.id}')`,'del')}`}
     </div></td>
   </tr>`;
   }).join('');
@@ -1315,6 +1343,24 @@ async function addMeta() {
     showOk('metas-ok',`Meta ${anio} agregada.`);
     await renderMetas();
   } catch(e){ showErr('metas-err','Error: '+e.message); }
+}
+
+function startMeta(id){ editMeta=id; renderMetas(false); const i=document.getElementById('em-monto'); if(i){i.focus();i.select();} }
+function cancelMeta(){ editMeta=null; renderMetas(false); }
+async function saveMeta(id) {
+  const meta = parseFloat(document.getElementById('em-monto').value);
+  if(!(meta>0)){ showErr('metas-err','Ingresa un monto mayor que 0.'); return; }
+  const btn = document.querySelector('#metas-body .ib.save');
+  if(btn) btn.disabled = true;
+  try {
+    const res = await sb('metas','PATCH',{meta},`?id=eq.${id}`);
+    if(!res.length) throw new Error('No se pudo actualizar la meta.');
+    const m = metas.find(x=>x.id===id);
+    if(m) m.meta = meta;
+    editMeta = null;
+    renderMetas(false);
+    showOk('metas-ok',`Meta ${m?m.anio+' ':''}actualizada a ${fmt(meta)}.`);
+  } catch(e){ if(btn) btn.disabled = false; showErr('metas-err',e.message); }
 }
 
 async function activarMeta(id) {
